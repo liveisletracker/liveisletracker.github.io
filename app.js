@@ -708,7 +708,7 @@ function renderSidebar() {
       <span class="player-dot" style="background:${p.color}"></span>
       <div style="flex:1;overflow:hidden">
         <div style="display:flex;justify-content:space-between;align-items:baseline">
-          <span class="player-name" style="color:${p.color}">${escapeHtml(p.name)}${id === playerId ? ' (you)' : ''}</span>
+          <span class="player-name" style="font-size:12px;color:rgb(123, 123, 138)">${escapeHtml(p.name)}${id === playerId ? ' (you)' : ''}</span>
           <span class="player-coords">${p.lat != null ? p.lat.toFixed(0) + ', ' + p.long.toFixed(0) : '---'}</span>
         </div>
         ${ago ? '<div style="color:#556;font-size:9px;margin-top:1px">updated ' + ago + '</div>' : ''}
@@ -1184,8 +1184,8 @@ function draw() {
 
     // Trail line (trail stores [lat, long], worldToScreen takes (long, lat))
     if (p.trail.length > 1) {
-      ctx.strokeStyle = hexToRgba(color, 0.3);
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = hexToRgba(color, 0.6);
+      ctx.lineWidth = 4;
       ctx.beginPath();
       const [sx0, sy0] = worldToScreen(p.trail[0][1], p.trail[0][0]);
       ctx.moveTo(sx0, sy0);
